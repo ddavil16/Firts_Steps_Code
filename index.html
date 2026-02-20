@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cifrado César y Atbash</title>
+<style>
+body{
+    font-family: Arial;
+    background:#1e1e2f;
+    color:white;
+    text-align:center;
+}
+.container{
+    width:80%;
+    margin:auto;
+}
+textarea, input, select{
+    width:80%;
+    padding:10px;
+    margin:10px;
+}
+button{
+    padding:10px 20px;
+    margin:10px;
+    cursor:pointer;
+}
+.resultado{
+    background:white;
+    color:black;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 Sistema de Cifrado</h1>
+
+    <textarea id="texto" rows="4" placeholder="Ingrese el texto"></textarea>
+
+    <input type="text" id="caracteres" 
+    value="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    placeholder="Conjunto de caracteres">
+
+    <br>
+
+    <select id="modulo">
+        <option value="cesar">Cifrado César</option>
+        <option value="atbash">Cifrado Atbash</option>
+    </select>
+
+    <input type="number" id="desplazamiento" value="3" placeholder="Desplazamiento (César)">
+
+    <br>
+
+    <button onclick="procesar('cifrar')">Cifrar</button>
+    <button onclick="procesar('descifrar')">Descifrar</button>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+
+function procesar(accion){
+    let texto = document.getElementById("texto").value;
+    let caracteres = document.getElementById("caracteres").value;
+    let modulo = document.getElementById("modulo").value;
+    let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+
+    let resultado = "";
+
+    if(modulo === "cesar"){
+        resultado = cesar(texto, caracteres, desplazamiento, accion);
+    }else{
+        resultado = atbash(texto, caracteres);
+    }
+
+    document.getElementById("resultado").innerText = resultado;
+}
+
+function cesar(texto, caracteres, desplazamiento, accion){
+    let resultado = "";
+    let longitud = caracteres.length;
+
+    for(let i=0; i<texto.length; i++){
+        let char = texto[i];
+        let index = caracteres.indexOf(char);
+
+        if(index !== -1){
+            if(accion === "cifrar"){
+                let nuevoIndex = (index + desplazamiento) % longitud;
+                resultado += caracteres[nuevoIndex];
+            }else{
+                let nuevoIndex = (index - desplazamiento + longitud) % longitud;
+                resultado += caracteres[nuevoIndex];
+            }
+        }else{
+            resultado += char;
+        }
+    }
+    return resultado;
+}
+
+function atbash(texto, caracteres){
+    let resultado = "";
+    let longitud = caracteres.length;
+
+    for(let i=0; i<texto.length; i++){
+        let char = texto[i];
+        let index = caracteres.indexOf(char);
+
+        if(index !== -1){
+            let nuevoIndex = longitud - 1 - index;
+            resultado += caracteres[nuevoIndex];
+        }else{
+            resultado += char;
+        }
+    }
+    return resultado;
+}
+
+</script>
+
+</body>
+</html>
