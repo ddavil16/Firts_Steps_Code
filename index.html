@@ -2,126 +2,65 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Cifrado César y Atbash</title>
-<style>
-body{
-    font-family: Arial;
-    background:#1e1e2f;
-    color:white;
-    text-align:center;
-}
-.container{
-    width:80%;
-    margin:auto;
-}
-textarea, input, select{
-    width:80%;
-    padding:10px;
-    margin:10px;
-}
-button{
-    padding:10px 20px;
-    margin:10px;
-    cursor:pointer;
-}
-.resultado{
-    background:white;
-    color:black;
-    padding:15px;
-    margin-top:20px;
-}
-</style>
+<title>Sistema de Cifrado</title>
+<script src="script.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="text-white">
 
-<div class="container">
-    <h1>🔐 Sistema de Cifrado</h1>
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 bg-secondary">
+        
 
-    <textarea id="texto" rows="4" placeholder="Ingrese el texto"></textarea>
+    <h1 class="text-center title"><i class="fa-solid fa-key title"> SISTEMA DE CIFRADO</i></h1>
 
-    <input type="text" id="caracteres" 
-    value="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-    placeholder="Conjunto de caracteres">
+        <div class="mb-3">
+            <label class="form-label">Texto</label>
+            <textarea id="texto" class="form-control"></textarea>
+        </div>
 
-    <br>
+        <div class="mb-3">
+            <label class="form-label">Conjunto de Caracteres</label>
+            <input type="text" id="caracteres" 
+            value="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+            class="form-control">
+        </div>
 
-    <select id="modulo">
-        <option value="cesar">Cifrado César</option>
-        <option value="atbash">Cifrado Atbash</option>
-    </select>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Tipo de Cifrado</label>
+                <select id="modulo" class="form-select">
+                    <option value="cesar">Cifrado César</option>
+                    <option value="atbash">Cifrado Atbash</option>
+                </select>
+            </div>
 
-    <input type="number" id="desplazamiento" value="3" placeholder="Desplazamiento (César)">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Desplazamiento (César)</label>
+                <input type="number" id="desplazamiento" value="3" class="form-control">
+            </div>
+        </div>
 
-    <br>
+        <div class="text-center">
+            <button class="btn btn-success me-2" onclick="procesar('cifrar')">Cifrar</button>
+            <button class="btn btn-danger" onclick="procesar('descifrar')">Descifrar</button>
+        </div>
 
-    <button onclick="procesar('cifrar')">Cifrar</button>
-    <button onclick="procesar('descifrar')">Descifrar</button>
-
-    <div class="resultado" id="resultado"></div>
+        <div class="mt-4">
+            <label class="form-label">Resultado</label>
+            <div id="resultado" class="form-control bg-light text-dark"></div>
+        </div>
+    </div>
 </div>
 
-<script>
+<script src="script.js"></script>
 
-function procesar(accion){
-    let texto = document.getElementById("texto").value;
-    let caracteres = document.getElementById("caracteres").value;
-    let modulo = document.getElementById("modulo").value;
-    let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
-
-    let resultado = "";
-
-    if(modulo === "cesar"){
-        resultado = cesar(texto, caracteres, desplazamiento, accion);
-    }else{
-        resultado = atbash(texto, caracteres);
-    }
-
-    document.getElementById("resultado").innerText = resultado;
-}
-
-function cesar(texto, caracteres, desplazamiento, accion){
-    let resultado = "";
-    let longitud = caracteres.length;
-
-    for(let i=0; i<texto.length; i++){
-        let char = texto[i];
-        let index = caracteres.indexOf(char);
-
-        if(index !== -1){
-            if(accion === "cifrar"){
-                let nuevoIndex = (index + desplazamiento) % longitud;
-                resultado += caracteres[nuevoIndex];
-            }else{
-                let nuevoIndex = (index - desplazamiento + longitud) % longitud;
-                resultado += caracteres[nuevoIndex];
-            }
-        }else{
-            resultado += char;
-        }
-    }
-    return resultado;
-}
-
-function atbash(texto, caracteres){
-    let resultado = "";
-    let longitud = caracteres.length;
-
-    for(let i=0; i<texto.length; i++){
-        let char = texto[i];
-        let index = caracteres.indexOf(char);
-
-        if(index !== -1){
-            let nuevoIndex = longitud - 1 - index;
-            resultado += caracteres[nuevoIndex];
-        }else{
-            resultado += char;
-        }
-    }
-    return resultado;
-}
-
-</script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
